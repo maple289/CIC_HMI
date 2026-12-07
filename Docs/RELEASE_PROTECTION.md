@@ -45,6 +45,41 @@ four jobs by default (`--jobs N` adjusts this). Compiler/update access is build-
 only; Nuitka update checking is disabled. Build reports are outside the artifact.
 If evaluating a new Python/Qt/compiler version, repeat the tests before release.
 
+## Package size and dependency review (2026-12-06)
+
+The shared spec excludes the optional PySide6 QtTest/OpenGL/OpenGLWidgets Python
+bindings. HMI plots use the existing QPainter renderer. A local QtGui collection
+hook retains PyInstaller's normal dependency discovery but removes two unused
+plugin roots before native dependency resolution: the PDF image loader and Qt's
+QML virtual keyboard. This avoids collecting QtPdf, QtQuick and QtQml indirectly.
+No linked DLL is manually removed after collection. Native Windows input, Qt's
+software OpenGL fallback, SVG/image exporters, fonts, NumPy/BLAS, serial drivers,
+SQLite, cryptography and integrity checks remain included.
+
+The protected one-file EXE decreased from **72,485,794 to 61,137,585 bytes**
+(11,348,209 bytes / **15.66%**). Application source was unchanged; the compiled
+native package and protected assets were compared byte-for-byte with the original.
+This packaging-only rebuild can therefore use that verified native stage without
+recompilation. Any later application/asset change still requires fresh native
+compilation and internal-manifest generation as documented below.
+
+The archive audit rejects these unused optional Qt components if a later hook or
+dependency update reintroduces them. If adding a real QML, PDF-image or OpenGL
+feature, review the corresponding exclusions and tests. QtTest remains installed
+in the development environment for GUI tests; it is excluded only from packages.
+
+All 71 application modules are statically reachable, including explicit development
+paths. An AST scan flagged 28 unused-import candidates, but an apparently unused
+serial import deliberately tests packaged dependency loading. No application module
+or side-effect import was deleted solely on a name-reference heuristic. Such edits
+would save very little compared with the optional libraries above.
+
+Evidence is in `tmp/size-review/`: archive baseline/comparison, native dependency
+closure check, 46 focused tests, four packaged development-simulator series and
+protected startup checks for both package layouts. Tests open no physical port.
+The separate clean-PC acceptance and legitimate certificate-signing requirements
+remain outstanding; release checksums are unsigned.
+
 ## Hardware-only operator release (2026-11-16)
 
 Normal startup is disconnected and hardware-only. The operator UI has no simulation

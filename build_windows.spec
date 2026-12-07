@@ -16,8 +16,11 @@ a=Analysis(
     [str(stage/'launcher.py') if stage else str(root/'scripts/run_hmi.py')],
     pathex=[str(stage) if stage else str(root/'src')],
     binaries=[(str(native[0]),'.')] if stage else [],datas=runtime_data,hiddenimports=hidden,
-    hookspath=[],hooksconfig={},runtime_hooks=[],
-    excludes=['PyQt5','PyQt6','PySide2','pytest','tests','tkinter','IPython']+(['prevex_hmi'] if stage else []),
+    hookspath=[str(root/'scripts/packaging_hooks')],hooksconfig={},runtime_hooks=[],
+    # HMI plots use QPainter, not pyqtgraph's optional OpenGL viewport. QtTest
+    # belongs to the source test environment, not the operator distribution.
+    excludes=['PyQt5','PyQt6','PySide2','pytest','tests','tkinter','IPython',
+              'PySide6.QtTest','PySide6.QtOpenGL','PySide6.QtOpenGLWidgets']+(['prevex_hmi'] if stage else []),
     noarchive=False,optimize=0,
 )
 if stage and any(name=='prevex_hmi' or name.startswith('prevex_hmi.') for name,*rest in a.pure):

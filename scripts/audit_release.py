@@ -19,6 +19,12 @@ def audit(executable):
     if internal.is_dir():entries.extend(p.relative_to(internal).as_posix() for p in internal.rglob('*') if p.is_file())
     unwanted=[name for name in entries if name.replace('\\','/').startswith(('tests/','scripts/','Docs/')) or name.endswith(('.pdb','.pyi','.c','.cpp'))]
     if unwanted:raise ValueError('Development files in release: '+repr(unwanted))
+    # These optional components have no Widgets/QPainter HMI feature to serve.
+    # Catch transitive plugin collection returning after dependency updates.
+    optional_qt=[name for name in entries if name.replace('\\','/').split('/')[-1].lower() in (
+        'qpdf.dll','qtvirtualkeyboardplugin.dll','qt6pdf.dll','qt6quick.dll','qt6qml.dll',
+        'qtopengl.pyd','qtopenglwidgets.pyd','qttest.pyd')]
+    if optional_qt:raise ValueError('Unused optional Qt components in release: '+repr(optional_qt))
     if not any(name.startswith('prevex_hmi') and name.endswith('.pyd') for name in archive.toc):
         # One-folder binaries are adjacent to the EXE, rather than in CArchive.
         native=list((executable.parent/'_internal').glob('prevex_hmi*.pyd'))
@@ -30,7 +36,7 @@ def audit(executable):
     for phrase in ('Alexander Alexeev','Certified Engineering Technologist','All rights reserved.'):
         for encoding in ('utf-8','utf-16-le'):
             if phrase.encode(encoding) in native_bytes:raise ValueError('Readable attribution found in native module')
-    return {'exe':str(executable),'embedded_icon_images':count,'application_pyz_modules':len(readable),'native_package':True,'attribution_plaintext_found':False,'development_files_found':False}
+    return {'exe':str(executable),'size_bytes':executable.stat().st_size,'embedded_icon_images':count,'application_pyz_modules':len(readable),'native_package':True,'attribution_plaintext_found':False,'development_files_found':False,'unused_optional_qt_components':optional_qt}
 
 
 if __name__=='__main__':
