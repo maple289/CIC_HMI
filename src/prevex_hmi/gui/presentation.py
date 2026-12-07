@@ -5,7 +5,7 @@ from decimal import Decimal
 import re
 
 from prevex_hmi.devices.models import DeviceConfig
-from prevex_hmi.profiles import PROFILES, profile_for
+from prevex_hmi.profiles import profile_for
 from prevex_hmi.registers.schema import UnverifiedDefinition
 
 

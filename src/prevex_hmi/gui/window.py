@@ -9,8 +9,8 @@ import time
 import uuid
 from dataclasses import replace
 from PySide6.QtCore import Qt,Signal,QTimer
-from PySide6.QtGui import QAction,QKeySequence,QShortcut,QIcon
-from PySide6.QtWidgets import QAbstractItemView,QComboBox,QDialog,QDoubleSpinBox,QFileDialog,QFrame,QGridLayout,QHBoxLayout,QHeaderView,QLabel,QListWidget,QMainWindow,QMessageBox,QPushButton,QScrollArea,QSpinBox,QStackedWidget,QTableWidget,QTableWidgetItem,QVBoxLayout,QWidget,QSizePolicy,QToolButton,QMenu,QTabWidget,QLayout,QStyle
+from PySide6.QtGui import QAction,QKeySequence,QShortcut
+from PySide6.QtWidgets import QAbstractItemView,QComboBox,QDialog,QFileDialog,QFrame,QHBoxLayout,QHeaderView,QLabel,QMainWindow,QMessageBox,QPushButton,QScrollArea,QStackedWidget,QTableWidget,QTableWidgetItem,QVBoxLayout,QWidget,QSizePolicy,QToolButton,QMenu,QTabWidget,QLayout,QStyle
 import pyqtgraph as pg
 from prevex_hmi.devices.configuration import save_settings
 from prevex_hmi.devices.models import DeviceConfig
@@ -30,7 +30,7 @@ from prevex_hmi.gui.serial_ports import require_available_port
 from prevex_hmi.gui.indicators import IndicatorPanel
 from prevex_hmi.gui.presentation import measurement,severity,uses_controller_fault_display,monitor_condition
 from prevex_hmi.gui.worker import MonitoringWorker
-from prevex_hmi.profiles import PROFILES,profile_for,commands_for,profile_name,series_for,normalize_selection
+from prevex_hmi.profiles import PROFILES,profile_for,commands_for,profile_name,series_for
 from prevex_hmi.profiles.common import COMMANDS
 from prevex_hmi.profiles.gauges import GAUGE_REGISTERS,precision,gauges_for
 from prevex_hmi.security.users import UserStore

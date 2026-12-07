@@ -19,7 +19,7 @@ from prevex_hmi.devices.models import DeviceConfig, utc_now
 from prevex_hmi.gui.presentation import measurement,uses_controller_fault_display
 from prevex_hmi.logging_db.store import Historian,MonitoringHistorian
 from prevex_hmi.security.users import UserStore
-from prevex_hmi.profiles import PROFILES, profile_for,profile_name,series_for
+from prevex_hmi.profiles import profile_for,profile_name,series_for
 from prevex_hmi.simulator.bus import SimulatedBus
 from prevex_hmi.communication.validated_controls import validated_670
 from prevex_hmi.profiles.common import COMMANDS
@@ -97,20 +97,19 @@ class MonitoringWorker(QThread):
             simulation=None
             physical=self.settings['mode']=='hardware'
             if physical:
-                from prevex_hmi.communication.serial_transport import ReadOnlySerialTransport,ControllerBenchTransport,available_ports
+                from prevex_hmi.communication.serial_transport import ReadOnlySerialTransport, available_ports
                 if self.hardware_grant is not None:self.hardware_grant.validate(self.settings,configured)
                 elif connection['port'] not in available_ports():
                     raise ValueError('Select an available serial port. No port was opened.')
-                bench=False  # Confirmed 670 actions use the normal series-scoped transport.
-                factory=ControllerBenchTransport if bench else ReadOnlySerialTransport
-                options={'bench_grant':self.hardware_grant} if bench else {}
-                transport=factory(connection['port'],hardware_authorized=True,addressing_reviewed=True,baud=connection['baud'],timeout=connection['timeout'],**options)
+                transport = ReadOnlySerialTransport(
+                    connection['port'], hardware_authorized=True, addressing_reviewed=True,
+                    baud=connection['baud'], timeout=connection['timeout'],
+                )
             else:
                 actual=next(d for d in default_devices() if d.family == self.settings['simulated_family'])
                 actual=replace(actual,id=configured.id,name=configured.name,address=configured.address,address_mode=configured.address_mode,pdu_offset=configured.pdu_offset,enabled=True,interval=configured.interval,range_mode=configured.range_mode,manual_maximum=configured.manual_maximum,gauge_minimum=configured.gauge_minimum,logging_enabled=configured.logging_enabled)
                 from prevex_hmi.devices.identification import model_family
                 if model_family(configured.assembly)==actual.family:actual=replace(actual,assembly=configured.assembly,version=configured.version)
-                selection=self.settings['analyzer_selection']
                 if actual.family == "LEL" and self.settings.get("simulated_lel_revision","legacy") == "700":
                     from prevex_hmi.profiles.lel700 import TYPES
                     model=configured.assembly if configured.assembly in TYPES.values() else 'SNR705'

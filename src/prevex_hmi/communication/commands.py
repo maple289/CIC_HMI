@@ -4,7 +4,7 @@ import time
 import uuid
 from prevex_hmi.devices.models import utc_now
 
-from prevex_hmi.profiles import PROFILES, profile_for, commands_for
+from prevex_hmi.profiles import profile_for, commands_for
 from prevex_hmi.profiles.common import COMMANDS
 from prevex_hmi.simulator.bus import SimulatedBus
 
@@ -80,7 +80,7 @@ class CommandController:
             if self.ambiguous or self.pending: raise PermissionError("A command is pending or has an unknown outcome; reconnect required")
             if self.clock()<self.cooldown_until:raise PermissionError('Short command anti-repeat cooldown active')
             if not isinstance(self.bus.transport,SimulatedBus): raise PermissionError("Physical commands disabled")
-            from prevex_hmi.devices.identification import detect,identity_key
+            from prevex_hmi.devices.identification import detect
             identity=detect(self.bus,self.config.addressing)
             expected=self.expected_identity
             if not identity.verified or (identity.family,identity.model) != (self.config.family,self.config.assembly) or (expected and expected.serial and expected.serial != identity.serial):

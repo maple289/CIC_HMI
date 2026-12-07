@@ -1,12 +1,11 @@
 """Recording lifecycle independent of polling and plot windows."""
 import copy
-from datetime import datetime,timezone
 from queue import Queue,Empty,Full
 import sqlite3
 import threading
 import time
 from PySide6.QtCore import QThread,Signal
-from .recordings import RecordingStore,INTERVALS,stream_key,normalize_selections,recording_parameters
+from .recordings import RecordingStore,INTERVALS,stream_key,normalize_selections
 from prevex_hmi.devices.models import DeviceConfig
 from prevex_hmi.profiles import profile_name
 

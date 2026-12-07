@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt,QDateTime,QTimer,QItemSelectionModel
 from PySide6.QtGui import QPalette,QColor
 from PySide6.QtWidgets import (QDialog,QVBoxLayout,QHBoxLayout,QLabel,QCheckBox,QComboBox,QPushButton,
     QTableWidget,QTableWidgetItem,QAbstractItemView,QHeaderView,QDateTimeEdit,QFileDialog,QMessageBox,QGroupBox)
-from prevex_hmi.logging_db.maintenance import RecordingManagement,PERIODS
+from prevex_hmi.logging_db.maintenance import PERIODS
 from prevex_hmi.logging_db.recordings import export_csv
 from .history_view import friendly_time
 

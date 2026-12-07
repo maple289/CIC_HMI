@@ -1,7 +1,6 @@
 from dataclasses import asdict, replace
 import copy
 import uuid
-from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox,QComboBox,QDialog,QDialogButtonBox,QDoubleSpinBox,QFormLayout,QHBoxLayout,QLabel,QLineEdit,QMessageBox,QScrollArea,QSpinBox,QVBoxLayout,QWidget
 from prevex_hmi.devices.configuration import validate_settings,operator_settings
 from prevex_hmi.devices.models import DeviceConfig

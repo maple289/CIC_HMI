@@ -1,3 +1,10 @@
+# Source cleanup after the executable size review (2026-12-06)
+
+- Removed two helpers with no repository callers, `PollingScheduler.snapshots()` and `profiles.parameters.supported()`, along with 27 unused imports and one unread local variable. The simulator smoke test still imports the serial transport to check that its dependencies load.
+- Simplified physical monitoring startup by constructing the read-only transport directly after the existing port or grant validation. The old factory always selected this same transport. Bench tests still exercise the separate bench classes.
+- All 1,452 tests passed in 272.10 seconds (`tmp/source-cleanup-tests.xml`). The simulator recorded six frames and exported three. The protected one-file build passed disconnected startup, all ten internal component checks, the release archive audit and external SHA-256 verification. Tests used no live analyzer. Refreshed the graphify index.
+- The rebuilt `dist/production-release/CIC-HMI.exe` is **61,131,520 bytes**, 6,065 bytes smaller than the preceding 61,137,585-byte build. The regenerated unsigned manifest records SHA-256 `c538158c18c483c7ca0d0e56f602ec8e2742bd716dc08c0ea199e92ce96d14d9`.
+
 # Executable size and unused-dependency review (2026-12-06)
 
 - Used graphify before source exploration, then checked the graph-located application modules with AST import reachability. All71 modules remain statically reachable, including explicit development paths. The unused-import scan found28 candidates, including an intentional serial-runtime import used by packaged smoke tests. No safety guard, development simulator infrastructure, runtime module or import side effect was removed solely from a heuristic.

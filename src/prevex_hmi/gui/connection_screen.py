@@ -4,7 +4,6 @@ import copy
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget,QVBoxLayout,QHBoxLayout,QFormLayout,QLabel,QComboBox,QSpinBox,QPushButton
 from .serial_ports import SerialPortChoice
-from .profile_library import library_config
 from prevex_hmi.profiles import normalize_selection
 from prevex_hmi.devices.models import DeviceConfig
 from prevex_hmi.devices.configuration import normalize_profiles

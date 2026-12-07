@@ -1,11 +1,10 @@
 """Independent plot window. Recording is owned by the main application."""
 from datetime import datetime,timezone
 import json
-from pathlib import Path
 from PySide6.QtCore import Qt,QDateTime,QByteArray,QTimeZone
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtWidgets import (QMainWindow,QWidget,QVBoxLayout,QHBoxLayout,QPushButton,
-    QLabel,QComboBox,QCheckBox,QTabWidget,QFileDialog,QMessageBox,QDateTimeEdit)
+    QLabel,QComboBox,QTabWidget,QFileDialog,QDateTimeEdit)
 import pyqtgraph as pg
 from prevex_hmi.logging_db.recordings import sessions,history_series,export_csv,normalize_selections
 from prevex_hmi.gui.recording_parameters import RecordingParameters

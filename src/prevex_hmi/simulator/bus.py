@@ -7,9 +7,9 @@ import struct
 import threading
 import time
 
-from prevex_hmi.communication.protocol import ProtocolError, canonical, decode_read, frame, validate_read
+from prevex_hmi.communication.protocol import ProtocolError, decode_read, frame, validate_read
 from prevex_hmi.devices.models import DeviceConfig, validate_devices
-from prevex_hmi.profiles import PROFILES, profile_for, commands_for
+from prevex_hmi.profiles import profile_for, commands_for
 from prevex_hmi.profiles.common import COMMANDS
 
 

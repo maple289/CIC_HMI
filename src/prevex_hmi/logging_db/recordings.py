@@ -1,5 +1,4 @@
 """Session recording from acquired cache observations; no transport dependency."""
-from datetime import datetime,timezone
 from contextlib import closing
 import csv
 import json

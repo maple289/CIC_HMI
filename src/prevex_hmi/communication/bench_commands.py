@@ -1,5 +1,4 @@
 """Confirmed, audited ACK/RESET exception for the user-authorized real controller."""
-import time
 import uuid
 from .commands import CommandController,require_current_session
 from .hardware_session import ReadOnlyControllerGrant

@@ -62,10 +62,6 @@ def definitions(config):
     return result
 
 
-def supported(config):
-    return bool(definitions(config))
-
-
 def definition(config,key):
     try:return definitions(config)[key]
     except KeyError:raise PermissionError('Adjustment is unavailable for this profile') from None

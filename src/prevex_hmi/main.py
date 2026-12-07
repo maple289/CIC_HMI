@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 import time
 
-from PySide6.QtCore import QStandardPaths, QTimer
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from prevex_hmi.devices.configuration import load_settings

@@ -6,7 +6,7 @@ import time
 from prevex_hmi.communication.engine import BusEngine
 from prevex_hmi.communication.protocol import ProtocolError, block_reads
 from prevex_hmi.devices.models import DeviceConfig, DeviceState, utc_now, validate_devices
-from prevex_hmi.profiles import PROFILES, profile_for
+from prevex_hmi.profiles import profile_for
 from prevex_hmi.profiles.gauges import GAUGE_REGISTERS, gauges_for
 
 
@@ -83,6 +83,3 @@ class PollingScheduler:
         finally:
             job.next_due = self.clock() + job.interval
         return True
-
-    def snapshots(self) -> list[dict]:
-        return [state.snapshot(self.clock()) for state in self.states.values()]
