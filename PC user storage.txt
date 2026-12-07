@@ -1,0 +1,31 @@
+%LOCALAPPDATA%\CIC\PREVEX HMI
+
+C:\Users\aleks\AppData\Local\CIC\PREVEX HMI\users.sqlite3
+
+The application normally stores several files there:
+File				Purpose
+users.sqlite3		User accounts and authentication
+settings.json		Analyzer and application configuration
+application.log		Application logs
+Other SQLite databases	Recording and history data
+
+How passwords are protected
+Your application does not store passwords in plaintext.
+
+The source code uses:
+- PBKDF2-HMAC-SHA256 password hashing
+- 600,000 iterations
+- A unique 32-byte random salt for each password
+- Hashed session tokens
+This means opening users.sqlite3 will not reveal the original user passwords.
+Why your previous credentials still work
+When you replace the old PREVEX-HMI.exe with a new release:
+1. Windows retains the application data directory.
+2. The new executable opens the existing users.sqlite3.
+3. Previously created users and their roles remain available.
+4. You can sign in using the same username and password.
+This also means that replacing or deleting the EXE does not normally delete user accounts.
+What if you want to reset all user accounts?
+You can do that through user management, or reset the database if necessary.
+
+Do not delete users.sqlite3 while the HMI is running. Deleting it would remove the existing accounts and account audit history, and the application would need to initialize new users.
