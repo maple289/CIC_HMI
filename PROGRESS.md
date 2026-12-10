@@ -1,7 +1,7 @@
 # Right-aligned Help menu (2026-12-10)
 
-- Moved Help to the top-right corner, preserving the About action and keyboard shortcuts.
-- Branding/About tests: 9 passed in 6.89 seconds; placement checked at 1100 and 1540 pixel window widths. Refreshed the Graphify index. No physical analyzer access. Existing executable has not been rebuilt for this layout change.
+- Moved Help beside Display Size on the existing header row, removing the separate menu row and preserving the About action and keyboard shortcuts.
+- Branding/About tests: 9 passed in 3.09 seconds, checking placement at 1100 and 1540 pixel window widths in both themes, with no separate menu widget. Refreshed the Graphify index. No physical analyzer access. Existing executable has not been rebuilt for this layout change.
 
 # Source cleanup after the executable size review (2026-12-06)
 

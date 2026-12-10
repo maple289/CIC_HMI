@@ -106,9 +106,7 @@ class MainWindow(QMainWindow):
         from .branding import application_icon
         self.setWindowIcon(application_icon())
         help_menu=QMenu('Help',self)
-        self.help_button=QToolButton(self);self.help_button.setText('&Help');self.help_button.setAutoRaise(True)
-        self.help_button.setPopupMode(QToolButton.InstantPopup);self.help_button.setMenu(help_menu)
-        self.menuBar().setCornerWidget(self.help_button,Qt.TopRightCorner)
+        self.help_button=QPushButton('&Help',self);self.help_button.setMenu(help_menu)
         self.about_action=QAction('About PREVEX HMI',self);self.about_action.triggered.connect(self.show_about);help_menu.addAction(self.about_action)
         self.about_shortcut=QShortcut(QKeySequence('Ctrl+Alt+Shift+A'),self)
         self.about_shortcut.setContext(Qt.ApplicationShortcut);self.about_shortcut.activated.connect(self.show_about)
@@ -122,6 +120,7 @@ class MainWindow(QMainWindow):
         self.account_button=QPushButton('My account');self.account_button.setEnabled(False);self.account_button.clicked.connect(self.manage_account);header.addWidget(self.account_button)
         theme=QPushButton('Switch theme');theme.clicked.connect(self.toggle_theme);header.addWidget(theme);root.addLayout(header)
         self.display_button=QPushButton('Display Size');self.display_button.clicked.connect(self.display_settings);header.addWidget(self.display_button)
+        header.addWidget(self.help_button)
         self.banner=QLabel();self.banner.setObjectName('banner');root.addWidget(self.banner)
         toolbar=QHBoxLayout()
         self.choose_button=QPushButton('Connection Settings');self.choose_button.clicked.connect(self.choose_type);toolbar.addWidget(self.choose_button)
