@@ -1,7 +1,8 @@
 # Right-aligned Help menu (2026-12-10)
 
 - Moved Help beside Display Size on the existing header row, removing the separate menu row and preserving the About action and keyboard shortcuts.
-- Branding/About tests: 9 passed in 3.09 seconds, checking placement at 1100 and 1540 pixel window widths in both themes, with no separate menu widget. Refreshed the Graphify index. No physical analyzer access. Existing executable has not been rebuilt for this layout change.
+- Branding/About tests: 9 passed in 3.09 seconds, checking placement at 1100 and 1540 pixel window widths in both themes, with no separate menu widget. Refreshed the Graphify index.
+- Rebuilt the protected Windows executable from `51688b7` at `dist/help-header-release/CIC-HMI.exe`. The release archive audit, unsigned manifest checksum verification, and disconnected startup smoke test passed. The smoke test verified all 10 internal components and did not access physical hardware.
 
 # Source cleanup after the executable size review (2026-12-06)
 
