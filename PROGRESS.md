@@ -1,3 +1,8 @@
+# Command result tooltip (2026-12-10)
+
+- Removed the long hover tooltip from the Monitor result label for commands and setting changes. The concise outcome remains visible, and details remain in Diagnostics / Command audit.
+- Command result layout and monitoring tests: 23 passed. Refreshed the Graphify code index.
+
 # Right-aligned Help menu (2026-12-10)
 
 - Moved Help beside Display Size on the existing header row, removing the separate menu row and preserving the About action and keyboard shortcuts.

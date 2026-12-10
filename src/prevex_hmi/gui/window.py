@@ -832,7 +832,6 @@ class MainWindow(QMainWindow):
         icon,outcome,color=command_status(receipt)
         self.last_command.setText(f"{icon} {outcome}\n{COMMANDS.get(receipt['code'],str(receipt['code']))}")
         semantic_style(self.last_command,color,'font-weight:bold;')
-        self.last_command.setToolTip(receipt.get('detail',outcome))
         lines=[f'{icon} {outcome}',title,COMMANDS.get(receipt['code'],f"0x{receipt['code']:04X}"),f"Reply received: {'YES' if receipt.get('reply_received') else 'NO'}"]
         before=receipt.get('before');after=receipt.get('after')
         if before and after:
@@ -1039,7 +1038,6 @@ class MainWindow(QMainWindow):
         verified='readback verified' in text
         self.last_command.setText(('Setting change verified' if verified else 'Setting change not verified')+' — Diagnostics / Command audit')
         semantic_style(self.last_command,'#39c6a4' if verified else '#f27778','font-weight:bold;')
-        self.last_command.setToolTip(text)
 
     def command_feedback(self,text):
         if self.active_command is not None and not self.snapshot.get('control',{}).get('receipt') and ('rejected' in text.lower() or 'not sent' in text.lower()):self.command_buttons[self.active_command].feedback(False)
