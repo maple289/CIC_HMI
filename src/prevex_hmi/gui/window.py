@@ -105,7 +105,10 @@ class MainWindow(QMainWindow):
         self.setWindowTitle('PREVEX HMI | Single analyzer');self.setMinimumSize(1100,600)
         from .branding import application_icon
         self.setWindowIcon(application_icon())
-        help_menu=self.menuBar().addMenu('Help')
+        help_menu=QMenu('Help',self)
+        self.help_button=QToolButton(self);self.help_button.setText('&Help');self.help_button.setAutoRaise(True)
+        self.help_button.setPopupMode(QToolButton.InstantPopup);self.help_button.setMenu(help_menu)
+        self.menuBar().setCornerWidget(self.help_button,Qt.TopRightCorner)
         self.about_action=QAction('About PREVEX HMI',self);self.about_action.triggered.connect(self.show_about);help_menu.addAction(self.about_action)
         self.about_shortcut=QShortcut(QKeySequence('Ctrl+Alt+Shift+A'),self)
         self.about_shortcut.setContext(Qt.ApplicationShortcut);self.about_shortcut.activated.connect(self.show_about)

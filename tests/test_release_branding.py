@@ -41,7 +41,12 @@ def test_about_content_and_both_access_paths(app,tmp_path,monkeypatch,theme):
         assert not dialog.windowIcon().isNull();opened.append(True);return QDialog.Rejected
     monkeypatch.setattr(AboutDialog,'exec',inspect)
     try:
-        assert any(a.text()=='Help' for a in w.menuBar().actions())
+        help_button=w.menuBar().cornerWidget(Qt.TopRightCorner)
+        assert help_button.menu().actions()==[w.about_action]
+        for width in (1100,1540):
+            w.resize(width,900);flush(app)
+            assert help_button.isVisible()
+            assert help_button.geometry().right()>=w.menuBar().width()-5
         w.about_action.trigger();assert len(opened)==1
         w.activateWindow();w.raise_();flush(app)
         QTest.keyClick(w,Qt.Key_A,Qt.ControlModifier|Qt.AltModifier|Qt.ShiftModifier);flush(app)
